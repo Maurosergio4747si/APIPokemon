@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="My PokeAPI Wrapper is a Node.js and TypeScript API that proxies live Pokemon data from PokeAPI."
+    />
+    <title>My PokeAPI Wrapper</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="My PokeAPI Wrapper home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>My PokeAPI Wrapper</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#endpoints">Endpoints</a>
+        <a href="#pokedex-live">Pokédex Live</a>
+        <a href="/api-docs">Swagger</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero-section">
+        <div class="hero-content">
+          <p class="eyebrow">Node.js + TypeScript + Express</p>
+          <h1>My PokeAPI Wrapper</h1>
+          <p class="hero-copy">
+            Uma API propria para consultar dados de Pokemon em tempo real,
+            normalizando a resposta da PokéAPI para uma experiência mais simples
+            no frontend.
+          </p>
+
+          <div class="hero-actions" aria-label="Main actions">
+            <a class="button primary" href="#pokedex-live">Abrir Pokédex</a>
+            <a class="button secondary" href="/api/pokemon?limit=12">Ver JSON</a>
+          </div>
+        </div>
+
+        <div class="hero-preview" aria-label="API preview">
+          <div class="preview-topline">
+            <span class="preview-dot red"></span>
+            <span class="preview-dot yellow"></span>
+            <span class="preview-dot green"></span>
+          </div>
+          <pre><code>GET /api/pokemon/pikachu</code></pre>
+          <dl>
+            <div>
+              <dt>Status</dt>
+              <dd>Live proxy</dd>
+            </div>
+            <div>
+              <dt>Data source</dt>
+              <dd>pokeapi.co</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section" id="endpoints" aria-labelledby="endpoints-title">
+        <div class="section-heading">
+          <p class="eyebrow">API usage</p>
+          <h2 id="endpoints-title">Como usar os endpoints</h2>
+          <p>
+            Os endpoints abaixo retornam JSON e podem ser consumidos por qualquer
+            cliente HTTP.
+          </p>
+        </div>
+
+        <div class="endpoint-grid">
+          <article class="endpoint-panel">
+            <div>
+              <span class="method">GET</span>
+              <h3>Listar Pokémon</h3>
+              <p>
+                Use <code>limit</code> e <code>offset</code> para controlar a
+                paginação.
+              </p>
+            </div>
+            <pre><code>fetch('/api/pokemon?limit=12&amp;offset=0')
+  .then((response) =&gt; response.json())
+  .then((data) =&gt; console.log(data.results));</code></pre>
+          </article>
+
+          <article class="endpoint-panel">
+            <div>
+              <span class="method">GET</span>
+              <h3>Buscar por nome ou ID</h3>
+              <p>Retorna nome, ID, tipos, atributos e imagem official-artwork.</p>
+            </div>
+            <pre><code>fetch('/api/pokemon/charizard')
+  .then((response) =&gt; response.json())
+  .then((pokemon) =&gt; console.log(pokemon));</code></pre>
+          </article>
+
+          <article class="endpoint-panel endpoint-panel-wide">
+            <div>
+              <span class="method post-method">POST</span>
+              <h3>Enriquecer um Pokémon</h3>
+              <p>
+                Use esse formato para salvar Locations, chance de encontro,
+                imagem da rota e curiosidades reais no MongoDB.
+              </p>
+            </div>
+            <pre><code>POST /api/pokemon/25/enrich
+Content-Type: application/json
+
+{
+  "encounters": [
+    {
+      "game": "FireRed",
+      "locationName": "Viridian Forest",
+      "encounterMethod": "Walking in tall grass",
+      "chance": 5,
+      "routeImage": "https://example.com/viridian-forest.png"
+    }
+  ],
+  "trivia": [
+    "Pikachu is Pokémon number 25 in the National Pokédex."
+  ]
+}</code></pre>
+          </article>
+        </div>
+      </section>
+
+      <section
+        class="section pokedex-section"
+        id="pokedex-live"
+        aria-labelledby="pokedex-title"
+      >
+        <div class="section-heading compact">
+          <p class="eyebrow">Live data</p>
+          <h2 id="pokedex-title">Pokédex Live</h2>
+          <p>
+            Os cards abaixo são carregados pela nossa API local e atualizados em
+            tempo real.
+          </p>
+        </div>
+
+        <form class="search-form" id="pokemon-search-form" role="search">
+          <label class="sr-only" for="pokemon-search-input">
+            Buscar Pokémon por nome
+          </label>
+          <input
+            id="pokemon-search-input"
+            name="pokemon"
+            type="search"
+            placeholder="Buscar por nome ou ID, ex: gengar"
+            autocomplete="off"
+          />
+          <button type="submit">Buscar</button>
+          <button class="ghost-button" type="button" id="reset-search-button">
+            Limpar
+          </button>
+        </form>
+
+        <p class="status-message" id="status-message" role="status">
+          Carregando os primeiros Pokémon...
+        </p>
+
+        <div class="pokemon-grid" id="pokemon-grid" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Built with Express, Axios and TypeScript.</span>
+      <a href="/health">Health check</a>
+    </footer>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>

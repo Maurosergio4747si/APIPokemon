@@ -1,0 +1,35 @@
+{
+  "name": "api-pokemon",
+  "version": "1.0.0",
+  "description": "API wrapper/proxy para consumir dados da PokeAPI oficial.",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "ts-node-dev --respawn --transpile-only src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js"
+  },
+  "keywords": [
+    "pokemon",
+    "pokeapi",
+    "express",
+    "typescript"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "1.11.0",
+    "cors": "2.8.5",
+    "dotenv": "17.2.2",
+    "express": "5.2.1",
+    "mongoose": "9.6.2",
+    "swagger-ui-express": "5.0.1"
+  },
+  "devDependencies": {
+    "@types/cors": "2.8.17",
+    "@types/express": "5.0.3",
+    "@types/node": "22.10.2",
+    "@types/swagger-ui-express": "4.1.7",
+    "ts-node-dev": "2.0.0",
+    "typescript": "5.9.3"
+  }
+}
